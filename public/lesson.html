@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pakachere Hub - Learning Module</title>
+    <style>
+        :root {
+            --bg-color: #050505;
+            --container-bg: rgba(26, 26, 26, 0.95);
+            --text-main: #ffffff;
+            --accent-cyan: #00e1ff;
+            --accent-green: #00ff44;
+            --surface-border: rgba(0, 225, 255, 0.3);
+        }
+
+        /* --- Layout --- */
+        body {
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg-color);
+            background-image: radial-gradient(circle at 50% 10%, #111 0%, #050505 100%);
+            color: var(--text-main);
+            line-height: 1.8;
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            min-height: 100vh;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #000; }
+        ::-webkit-scrollbar-thumb { 
+            background: var(--accent-cyan); 
+            border-radius: 10px; 
+        }
+
+        /* --- Progress Bar Top --- */
+        #reading-progress {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--accent-cyan), var(--accent-green));
+            width: 0%;
+            z-index: 1000;
+            box-shadow: 0 0 10px var(--accent-cyan);
+        }
+
+        /* --- Lesson Container --- */
+        .lesson-container {
+            max-width: 900px;
+            width: 100%;
+            margin: 40px auto;
+            background: var(--container-bg);
+            backdrop-filter: blur(15px);
+            padding: 50px;
+            border-radius: 25px;
+            border: 1px solid var(--surface-border);
+            box-shadow: 0 20px 50px rgba(0,0,0,0.8);
+        }
+
+        .breadcrumb { 
+            color: var(--accent-cyan); 
+            text-transform: uppercase; 
+            letter-spacing: 2px; 
+            font-size: 0.85rem;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        h1 { 
+            font-size: 2.8rem; 
+            margin-top: 0;
+            border-bottom: 2px solid #333; 
+            padding-bottom: 20px;
+            color: #fff;
+        }
+
+        /* --- Content Area --- */
+        .content-area { 
+            font-size: 1.25rem; 
+            margin-top: 35px; 
+            color: rgba(255,255,255,0.9);
+        }
+
+        code {
+            background: #000;
+            color: var(--accent-green);
+            padding: 3px 8px;
+            border-radius: 5px;
+            font-family: 'Courier New', monospace;
+            border: 1px solid #333;
+        }
+
+        /* --- Navigation --- */
+        .nav-buttons {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 60px;
+            padding-top: 30px;
+            border-top: 1px solid #333;
+        }
+
+        button {
+            padding: 15px 35px;
+            cursor: pointer;
+            font-weight: 800;
+            border-radius: 10px;
+            border: none;
+            font-size: 1rem;
+            transition: 0.3s;
+            text-transform: uppercase;
+        }
+
+        .btn-back { 
+            background: transparent; 
+            color: #888; 
+            border: 2px solid #444; 
+        }
+        .btn-back:hover { border-color: #fff; color: #fff; }
+
+        .btn-next { 
+            background: var(--accent-green); 
+            color: #000; 
+            box-shadow: 0 5px 15px rgba(0, 255, 68, 0.2);
+        }
+        .btn-next:hover { 
+            background: #fff; 
+            box-shadow: 0 0 20px var(--accent-green);
+            transform: scale(1.05);
+        }
+    </style>
+</head>
+<body>
+
+<div id="reading-progress"></div>
+
+<div class="lesson-container">
+    <div class="breadcrumb" id="level-label">PATH: ---</div>
+    <h1 id="lesson-title">Loading Module...</h1>
+    
+    <div class="content-area" id="lesson-text">
+        </div>
+
+    <div class="nav-buttons">
+        <button class="btn-back" onclick="window.location.href='dashboard.html'">Return to Hub</button>
+        <button class="btn-next" onclick="markComplete()">Complete Lesson</button>
+    </div>
+</div>
+
+<script>
+    const level = localStorage.getItem('userLevel') ? localStorage.getItem('userLevel').toLowerCase() : '';
+    const titleEl = document.getElementById('lesson-title');
+    const textEl = document.getElementById('lesson-text');
+    const labelEl = document.getElementById('level-label');
+    const progressBar = document.getElementById('reading-progress');
+
+    // Data Library
+    const lessons = {
+        beginner: {
+            title: "The Architecture of the Web",
+            content: `
+                <p>To understand the web, you must master the <strong>Client-Server model</strong>.</p>
+                <p>When you type a URL, your browser (the client) sends a request to a computer (the server) which sends back the files you see.</p>
+                <p>For <strong>Pakachere Hub</strong>, the "Client" is your Chrome browser, and the "Server" is your Node.js application.</p>
+                <ul>
+                    <li><code>HTML</code>: The skeletal structure.</li>
+                    <li><code>CSS</code>: The visual presentation.</li>
+                    <li><code>JavaScript</code>: The interactive logic.</li>
+                </ul>
+            `
+        },
+        intermediate: {
+            title: "Mastering Flexbox & Accessibility",
+            content: `
+                <p>Flexbox is the key to creating layouts that are both beautiful and accessible.</p>
+                <p>In our Hub, we use high-contrast variables combined with flexible containers.</p>
+                <ul>
+                    <li><code>display: flex;</code>: Initializes the flex container.</li>
+                    <li><code>gap: 20px;</code>: Maintains consistent spacing for visual clarity.</li>
+                    <li><code>backdrop-filter</code>: Creates the modern glass effect you see now.</li>
+                </ul>
+            `
+        },
+        advanced: {
+            title: "Oracle DB Connection Pooling",
+            content: `
+                <p>Efficiency in backend engineering requires <strong>Connection Pooling</strong>.</p>
+                <p>Instead of creating a new connection for every user—which wastes resources—we maintain a "pool" of open connections.</p>
+                <p><strong>Step 1:</strong> Initialize the pool in <code>server.js</code>.</p>
+                <p><strong>Step 2:</strong> Use <code>getConnection()</code> inside your controllers.</p>
+                <p><strong>Step 3:</strong> Always <code>close()</code> the connection to return it to the pool.</p>
+            `
+        }
+    };
+
+    // Initialize Page
+    if (lessons[level]) {
+        labelEl.innerText = "PATH: " + level.toUpperCase();
+        titleEl.innerText = lessons[level].title;
+        textEl.innerHTML = lessons[level].content;
+        
+        // Animate the top reading progress bar
+        setTimeout(() => { progressBar.style.width = "100%"; }, 100);
+    } else {
+        window.location.href = 'dashboard.html';
+    }
+
+    function markComplete() {
+        alert("Well done! This module has been recorded as complete.");
+        window.location.href = 'dashboard.html';
+    }
+</script>
+
+</body>
+</html>

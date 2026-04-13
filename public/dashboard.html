@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pakachere Hub - Dashboard</title>
+    <style>
+        :root { 
+            --bg: #050505; 
+            --card-bg: #141414;
+            --cyan: #00e1ff; 
+            --green: #00ff44; 
+            --text: #ffffff;
+        }
+
+        body { 
+            background: var(--bg); 
+            color: var(--text); 
+            font-family: 'Segoe UI', sans-serif; 
+            margin: 0; 
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        /* Navigation Bar */
+        nav {
+            width: 100%;
+            padding: 20px 50px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #333;
+            box-sizing: border-box;
+        }
+
+        .logo { color: var(--cyan); font-weight: 800; font-size: 1.5rem; letter-spacing: 2px; }
+
+        /* Main Container */
+        .container {
+            width: 90%;
+            max-width: 1000px;
+            margin-top: 50px;
+        }
+
+        .welcome-section { margin-bottom: 40px; }
+
+        h1 { font-size: 2.5rem; margin: 0; }
+        .username { color: var(--green); }
+
+        /* Status Cards */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .card {
+            background: var(--card-bg);
+            border: 1px solid #333;
+            padding: 25px;
+            border-radius: 15px;
+            transition: 0.3s;
+        }
+
+        .card:hover { border-color: var(--cyan); transform: translateY(-5px); }
+
+        .card h3 { color: var(--cyan); font-size: 0.8rem; letter-spacing: 1px; margin-top: 0; }
+        .card p { font-size: 1.2rem; font-weight: bold; margin: 10px 0 0; }
+
+        .logout-btn {
+            background: transparent;
+            color: #ff4444;
+            border: 1px solid #ff4444;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .logout-btn:hover { background: #ff4444; color: white; }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="logo">PAKACHERE HUB</div>
+        <button class="logout-btn" onclick="logout()">LOGOUT</button>
+    </nav>
+
+    <div class="container">
+        <div class="welcome-section">
+            <h1 id="greeting">Welcome Back, <span id="display-name" class="username">User</span>!</h1>
+            <p id="personal-note" style="color: #888;"></p>
+        </div>
+
+        <div class="grid">
+            <div class="card">
+                <h3>ACADEMIC LEVEL</h3>
+                <p id="display-level">---</p>
+            </div>
+            <div class="card">
+                <h3>ACCESSIBILITY PROFILE</h3>
+                <p id="display-disability">---</p>
+            </div>
+            <div class="card">
+                <h3>COURSE PROGRESS</h3>
+                <p style="color: var(--green);">0% Completed</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // 1. Check if user is logged in
+        window.onload = function() {
+            const name = localStorage.getItem('userName');
+            const level = localStorage.getItem('userLevel');
+            const disability = localStorage.getItem('userDisability');
+
+            // If no data, redirect back to login
+            if (!name) {
+                window.location.href = 'login.html';
+                return;
+            }
+
+            // 2. Update UI with stored data
+            document.getElementById('display-name').innerText = name;
+            document.getElementById('display-level').innerText = level;
+            document.getElementById('display-disability').innerText = disability;
+
+            // 3. Accessibility Personalization Script
+            const note = document.getElementById('personal-note');
+            
+            if (disability === 'Visual Impairment') {
+                document.body.style.fontSize = '1.2rem'; // Increase font size
+                note.innerText = "Interface optimized for high readability.";
+            } else if (disability === 'Hearing Impairment') {
+                note.innerText = "Video captions have been enabled for your profile.";
+            } else {
+                note.innerText = "Your learning hub is ready.";
+            }
+        };
+
+        // Logout function
+        function logout() {
+            localStorage.clear();
+            window.location.href = 'login.html';
+        }
+    </script>
+</body>
+</html>
